@@ -188,7 +188,7 @@ Open-Animation: out
 Open-Animation: snake-down:0.5
 ```
 
-# Empty-Item (with Single)
+# Empty-Item (with Single) (AnimatedMenu Plus)
 Item to put in empty slots. Has the same format as [Items](Items) (without Slot). It also gets an extra key: **Single**. With this set to _true_, a single item will be loaded for each empty item in the menu to slightly improve performance. Note that frame updates will still cause a new item to be loaded.
 ```YAML
 Empty-Item:
