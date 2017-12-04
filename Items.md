@@ -61,3 +61,145 @@ The **Weight** of the item, to be used with the [Slot](#slot) placeholders. Simp
 Weight: '%player_health%'
 Weight-Delay: '5s'
 ```
+
+## State(s) and State-Delay (AnimatedMenu Plus)
+A very useful feature, that allows you to have completely different items based on placeholders. The **State** key specifies the current state and supports placeholders and **State-Delay** specifies the delay between state updates. The keys of the sub-sections of **States** also support placeholders, and in these you put standard item. values. Any keys apart from _State_, _States_ and _State-Delay_ are loaded as default values into the sub-sections of States.  
+__State__ also accepts values with specific prefixes, each resulting in either 'yes' or 'no':
+* **'permission: \<permission\>'** - whether the player has a permission
+* **'money|points|gems|tokens|coins: \<value\>'** - whether the player has at least a certain amount of a specific currency. | means or
+* **'level: \<level\>'** - whether the player is at least a certain level
+Note that every key **except for** [Slot](#Slot) and [Weight](#Slot) can be used in the sub-sections. These need to be specified at the base item.
+```YAML
+Slot: 5
+# Obtain the motd of a server
+State: '%animatedmenu_motd_localhost:25565%'
+# Update state every 5 seconds
+State-Delay: 5s
+# Gets loaded in both States
+Name: '&6Bed Wars 1'
+Frame-Delay: 5s
+States:
+  '&cIn Game':
+    Material: 'wool:%animatedmenu_onlineplayers_localhost:25565%:red'
+    Lore:
+    - '&cIn Game'
+  '&aWaiting':
+    Material: 'wool:%animatedmenu_onlineplayers_localhost:25565%:green'
+    Lore:
+    - '&aWaiting'
+    - '&7Click to join'
+    Commands:
+    - 'server: bedwars1'
+  offline:
+    Material: 'wool:1:red'
+    Lore:
+    - '&cOffline'
+```
+
+## Frame-Delay
+Delay at which to move to the next frame in an item's animatable values. In AnimatedMenu Plus, this can be overridden at each animatable by putting "Delay" in the sub-section. You can find it in the examples of the key.
+```YAML
+Frame-Delay: 100
+# OR, with AnimatedMenu plus
+Frame-Delay: 5s
+```
+
+## Refresh-Delay
+Delay at which to refresh the item. [Frame-Delay](Frame-Delay) also causes the item to refresh, but this can be used to refresh it faster to, for example, update placeholders.
+```YAML
+Refresh-Delay: 100
+# OR, with AnimatedMenu plus
+Refresh-Delay: 5s
+```
+
+## Material
+The Material of the item, format \<type\>:\<amount\>:\<data-value\> (\<amount\> and \<data-value\> are optional). Is Animatable and supports placeholders (both in Plus and free version).  
+AnimatedMenu Plus makes it possible to use named data values. For that, see 'data-values.yml' in the 'AnimatedMenu Plus' folder
+```YAML
+# 1 diamond sword with a data value of 50
+Material: 'diamond-sword:1:50'
+# OR
+Material:
+  1: 'wool:1:5'
+  2: 'wool:1:14'
+  # With AnimatedMenu Plus
+  Delay: 5s
+# OR, with AnimatedMenu Plus
+Material: stained-glass-pane:1:gray
+```
+
+## Name
+The item's display name. Is animatable and supports placeholders (both in Plus and free version).
+```YAML
+Name: '&a%player_name%'
+# OR
+Name:
+  1: '&aI am green'
+  2: '&cI am red'
+  # With AnimatedMenu Plus
+  Delay: 1s
+```
+
+## Lore
+The item's lore. Is animatable and supports placeholders (both in Plus and free version).  
+AnimatedMenu Plus makes it possible to have "modules" in the lore. These are basically sub-lores and make it easier to only animate certain parts of the lore.  
+By putting 'file: \<filename\>' in a line, an image is loaded from "plugins/AnimatedMenu(Plus)/images" and put into the lore.  
+AnimatedMenu Plus also supports image sections for even more customization. See the second YML snippet (third example)
+```YAML
+Lore:
+- '&aLore line 1'
+- '&bLore line 2'
+- 'file: file.png'
+# OR
+Lore:
+  1:
+  - '&aLore line 1'
+  - '&bLore line 2'
+  2:
+  - '&bLore line 1'
+  - '&aLore line 2'
+  Delay: 2s
+```
+Or, with AnimatedMenu Plus:
+```YAML
+Lore:
+- '&aLore line 1'
+- 1:
+  - '&bLore line 2'
+  2:
+  - '&cLore line 2'
+  Delay: 5s
+- 1: '&dLore line 3'
+  2: '&eLore line 3'
+  # 2.5 seconds
+  Delay: 2s10t
+- Image: somefile.gif
+  # Supports folders as well. This will load all image files inside of the folder (including gifs)
+- Image: somefolder
+  # Pixel character
+  Pixel: '[]'
+  # Transparent pixel value
+  Transparent: '&0[]'
+  # Blank line at the end of smaller images, for when multiple images from the folder have different heights.
+  Blank: '&0-----------'
+  # Delay between moving to the next image
+  Delay: 20
+  # When set to true, will pick a random image from the images instead of cycling through them.
+  Random: true
+```
+
+## Enchantments
+List of enchantments, in format \<name\>:\<level\> (\<level\> is optional). Supports both /enchant and [Spigot](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) names.  
+In AnimatedMenu Plus, this is animatable and the level supports placeholders.
+```YAML
+Enchantments:
+- unbreaking:3
+- efficiency:5
+# OR, with Animated Menu Plus
+Enchantments:
+  1:
+  - unbreaking:3
+  2:
+  - efficiency:5
+  Delay: 5s
+```
