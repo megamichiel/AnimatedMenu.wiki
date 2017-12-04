@@ -17,4 +17,5 @@
   * [Save-Navigation (AnimatedMenu Plus)](Menus#save-navigation-animatedmenu-plus)
   * [Open-Animation (AnimatedMenu Plus)](Menus#open-animation-animatedmenu-plus)
   * [Empty-Item (with Single) (AnimatedMenu Plus)](Menus#empty-item-with-single-animatedmenu-plus)
-* Items
+* [Items](Items)
+* [Click-Handlers](Click-Handlers)
