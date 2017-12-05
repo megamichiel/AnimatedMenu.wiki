@@ -200,6 +200,24 @@ Enchantments:
   1:
   - unbreaking:3
   2:
-  - efficiency:5
+  # For every 10 levels the player has, give it an extra efficiency level
+  - 'efficiency:\(:#:%player_level% / 10)'
+  Delay: 5s
+```
+
+## Color
+Leather armor color. Animatable with AnimatedMenu Plus.  
+Format is either 'R, G, B' (where R, G and B can be a value between 0 and 255) or 'RRGGBB' (hex color value, in a color picker it usually starts with a #)
+```YAML
+# Red
+Color: '255, 0, 0'
+# OR, with AnimatedMenu Plus
+Color:
+  # Red
+  1: '255, 0, 0'
+  # Green
+  2: '00FF00'
+  # Blue
+  3: '0000FF'
   Delay: 5s
 ```
