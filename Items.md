@@ -221,3 +221,9 @@ Color:
   3: '0000FF'
   Delay: 5s
 ```
+
+## Skull-Owner (previously SkullOwner)
+The owner of a skull. Supports placeholders and with AnimatedMenu Plus is animatable.  
+Can be one of the following:
+* 'hdb:<id>' - [HeadDatabase](https://www.spigotmc.org/resources/head-database-10-000-heads.14280/) Head
+* UUID - Either with or without dashes
