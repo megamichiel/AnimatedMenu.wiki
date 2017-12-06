@@ -18,4 +18,4 @@
   * [Open-Animation (AnimatedMenu Plus)](Menus#open-animation-animatedmenu-plus)
   * [Empty-Item (with Single) (AnimatedMenu Plus)](Menus#empty-item-with-single-animatedmenu-plus)
 * [Items](Items)
-* [Click-Handlers](Click-Handlers)
+* [Click Handlers](Click-Handlers)
