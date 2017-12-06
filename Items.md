@@ -71,13 +71,13 @@ __State__ also accepts values with specific prefixes, each resulting in either '
 Note that every key **except for** [Slot](#Slot) and [Weight](#Slot) can be used in the sub-sections. These need to be specified at the base item.
 ```YAML
 Slot: 5
+# Gets loaded in both States
+Name: '&6Bed Wars 1'
+Frame-Delay: 5s
 # Obtain the motd of a server
 State: '%animatedmenu_motd_localhost:25565%'
 # Update state every 5 seconds
 State-Delay: 5s
-# Gets loaded in both States
-Name: '&6Bed Wars 1'
-Frame-Delay: 5s
 States:
   '&cIn Game':
     Material: 'wool:%animatedmenu_onlineplayers_localhost:25565%:red'
@@ -226,4 +226,136 @@ Color:
 The owner of a skull. Supports placeholders and with AnimatedMenu Plus is animatable.  
 Can be one of the following:
 * 'hdb:<id>' - [HeadDatabase](https://www.spigotmc.org/resources/head-database-10-000-heads.14280/) Head
-* UUID - Either with or without dashes
+* Player UUID - Can be both with or without hyphens
+* Player Name
+* Base64 encoded skin texture data  
+In a give command: `/give @p skull 1 3 {SkullOwner:{Id:"0461c835-179c-473a-9c1a-90133873ef86",Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTgxYTM5OWU0ZDJlOGYxYTgyOGUxYzRiYzRjYTk5ZWZlZDE1MDhmM2Y0MjFkOTg4NzQ3MjlhZTY0ZDgzIn19fQ=="}]}}}` it would be `eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTgxYTM5OWU0ZDJlOGYxYTgyOGUxYzRiYzRjYTk5ZWZlZDE1MDhmM2Y0MjFkOTg4NzQ3MjlhZTY0ZDgzIn19fQ==`
+* Skin URL
+```YAML
+Skull-Owner: 'Notch'
+# OR
+Skull-Owner: '%player_uuid%'
+# OR, with AnimatedMenu Plus
+Skull-Owner:
+  1: 'hdb:1234'
+  2: 'hdb:5678'
+  Delay: 5s
+```
+
+## Egg-Type
+Spawn Egg [Entity Type](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html). Animatable in AnimatedMenu Plus
+
+## Banner-Pattern (previously BannerPattern)
+Banner or shield pattern. Animatable with AnimatedMenu Plus.  
+To design a banner pattern, go to [Miners Need Cool Shoes](https://www.needcoolshoes.com/banner) and make it the way you want. Then, copy the text marked below into the config value:
+![Image](https://camo.githubusercontent.com/3f23e2e133be91d6c3120c4ee38d1d623255d280/68747470733a2f2f692e6779617a6f2e636f6d2f38353166346537336132353361656565666335333962616163333835626261332e706e67)
+```YAML
+Banner-Pattern: 'paaxawaCai'
+# OR, with AnimatedMenu Plus
+Banner-Pattern:
+  1: 'paaxawaCai'
+  2: 'paaimoet'
+  Delay: 10s
+```
+
+## Fireworks-Color
+Firework charge color. Has the same format as [Color](#color) and is also animatable with AnimatedMenu Plus
+
+## Hide-Flags
+Item hide flags. Is animatable with AnimatedMenu Plus.  
+Can be either:
+* A number, same as [Items HideFlags](https://minecraft.gamepedia.com/Tutorials/Command_NBT_tags#Items). From the page: `{HideFlags:1-63} (1 = Enchantments, 2 = Attributes modifiers, 4 = Unbreakable, 8 = CanDestroy, 16 = CanPlaceOn, 32 = Others, such as potion effects & shield pattern info)`
+* A comma-separated list of hide flag names, based on bukkit names: _enchants_, _attributes_, _unbreakable_, _destroys_, _placed\_on_ and _potion\_effects_.
+```YAML
+Hide-Flags: 63
+# OR
+Hide-Flags: 'enchants, unbreakable'
+# OR, with AnimatedMenu Plus
+Hide-Flags:
+  1: 63
+  2: 'enchants, unbreakable'
+  Delay: 5s
+```
+
+## View-Permission (previously Hide-Permission)
+Permission required to view the item. Supports placeholders. Start with '-' to negate the effect (only show the item if the player doesn't have the permission).
+```YAML
+View-Permission: 'some.item.permission'
+# OR
+View-Permission: '-some.item.permission'
+```
+
+## View-Script (previously Hide-Script) (AnimatedMenu Plus)
+Some JavaScript code that should return true if the player is allowed to see the item. Supports placeholders. Note that pieces of text should be surrounded by ""s. This does not include numbers, however!  
+```YAML
+# Numbers, so no ""s
+View-Script: '%vault_eco_balance% > 20'
+# World name, so ""s
+View-Script: '"%player_world%" == "world"'
+```
+
+## Unbreakable
+When set to _true_, this item will not show a durability bar. Combined with [Hide-Flags](#hide-flags) set to _unbreakable_, this can be useful for showing custom items in the menu.  
+If you are using AnimatedMenu Plus and [NBT](#nbt-animatedmenu-plus) is set, this value will be ignored.
+```YAML
+Unbreakable: true
+# Optional, to hide the blue "Unbreakable" line added to the item
+Hide-Flags: unbreakable
+```
+
+## NBT (AnimatedMenu Plus)
+An animatable section of custom NBT values. This can be used to add things that do not (currently) have a dedicated config option. This works in the same way as minecraft NBT, except now it's in YAML format.  
+Normally, you could have this:
+```
+{AttributeModifiers:[0:{AttributeName:"...",Name:"...",Amount:0,Operation:0}, 1:{AttributeName:"...",Name:"...",Amount:1,Operation:1,UUIDLeast:5271890,UUIDMost:1287355}]}
+```
+In YAML, this would become:
+```YAML
+NBT:
+  AttributeModifiers:
+  - AttributeName: '...'
+    Name: '...'
+    Amount: 0
+    Operation: 0
+  - AttributeName: '...'
+    Name: '...'
+    Amount: 1
+    Operation: 1
+    UUIDLeast: 5271890
+    UUIDMost: 1287355
+```
+
+## Click-Handlers
+An item's click handlers. The keys to use here is explained in detail on the [Click Handlers](Click-Handlers) page.  
+This section can be used in a couple of ways:  
+As a group of sub-sections:
+```YAML
+Click-Handlers:
+  first:
+    Click-Type: left
+    Commands:
+    - ...
+  second:
+    Click-Type: right
+    Commands:
+    - ...
+```
+As a list:
+```YAML
+Click-Handlers:
+- Click-Type: left
+  Commands:
+  - ...
+- Click-Type: right
+  Commands:
+  - ...
+```
+Or, in the item itself, in case you need only 1 click listener:
+```YAML
+Slot: ...
+Material: ...
+Name: ...
+Click-Type: left
+Commands:
+- ...
+```
