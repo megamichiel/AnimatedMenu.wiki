@@ -156,7 +156,7 @@ View-Script: '"%player_name%" == "megamichiel"'
 ```
 
 ## Open-Commands and Close-Commands (AnimatedMenu Plus)
-Commands to execute when the menu opens/closes. See [Click-Handlers Commands](Click-Handlers#user-content-commands) for full documentation
+Commands to execute when the menu opens/closes. See [Click-Handlers Commands](Click-Handlers#commands) for full documentation
 ```YAML
 Open-Commands:
 - 'sound: ENTITY_BAT_TAKEOFF 1 2'
