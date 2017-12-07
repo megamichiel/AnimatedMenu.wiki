@@ -10,7 +10,7 @@ Click-Type: both
 ```
 
 ## Shift-Click
-Can be either _true_, _false_ or _both_. Default value is _both.
+Can be either _true_, _false_ or _both_ (default value).
 ```YAML
 Shift-Click: true
 Shift-Click: false
