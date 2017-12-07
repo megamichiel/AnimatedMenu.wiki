@@ -18,7 +18,39 @@ Shift-Click: both
 ```
 
 ## Commands
-TODO
+List of commands to execute. Is animatable and supports placeholders. You can start it with a variety of prefixes for different actions:
+* Start with nothing to let the player execute the command.
+* **chat:** - Make the player chat a message.
+* **console:** - Make the console execute a command.
+* **message:** - Send the player a message
+* **op:** - Make the player execute a command as op.
+* **broadcast:** - Broadcast a message to the entire server
+* **menu:** - Make the player open a menu
+* **give:** - Give an item to the player. Same format as [Item](#Item)
+* **server:** - Send the player to a BungeeCord server.
+* **tellraw:** - Send a raw (json) message to the player. Same as in [/tellraw command](https://www.minecraftjson.com/)
+* **sound:** - Play a sound to the player, same format as [Open-Sound](Menus#open-sound)
+* **action:** - Make the player perform an [ActionAPI](https://www.spigotmc.org/resources/actionapi.16346/) command.
+  
+Some commands are only in AnimatedMenu Plus:
+* **bungeeplayer:** - Make the player perform a command on the BungeeCord proxy. This requires AnimatedMenu Plus to also be in the BungeeCord's plugins folder. (No further setup required)
+* **bungee:** - Make the BungeeCord proxy console perform a command. This also required AnimatedMenu Plus to be in the BungeeCord's plugin folder.
+* **script:** - Execute some JavaScript code.
+* **sql:** - Perform an SQL query (tutorial coming soon)
+
+```YAML
+Commands:
+- 'say Hi everybody!'
+- 'console: tellraw %player_name% {"color":"blue","text":"Hi there!"}'
+- 'tellraw: {"color":"blue","text":"Hi there!"}'
+# OR
+Commands:
+  1:
+  - '&aThis is the first message!'
+  2:
+  - '&bThis is the second message!'
+  Random: true
+```
 
 ## Permission(-Message)
 **Permission** specifies a permission required to use this click handler. Supports placeholders.
@@ -30,6 +62,9 @@ Permission-Message: '&cYou are not allowed to do this, %player_name%!'
 
 ## Bypass-Permission
 If the player has this permission, they won't have to pay for things like Price or Points. Supports placeholders.
+```YAML
+Bypass-Permission: 'some.bypass.permission'
+```
 
 ## Close
 Can be either _always_, _on-success_ (only when the player was allowed to click the item), _on-failure_ (if the player was not allowed to click the item) or _never_ (default value).
